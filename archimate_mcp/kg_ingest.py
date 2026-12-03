@@ -14,15 +14,17 @@ Writes go directly through the ``scion_sdk.ingest`` knowledge-ingest facade
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import re
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
-    IngestBinding,
     IngestError,
     KnowledgeIngest,
     Relationship,
@@ -33,9 +35,17 @@ from archimate_mcp.api.archimate_model import LAYER_OF_TYPE
 
 logger = logging.getLogger("archimate_mcp.kg")
 
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
 _SOURCE = "archimate-mcp"
 _DOMAIN = "archimate"
-_BINDING = IngestBinding(connector=_SOURCE, stream=_DOMAIN)
+_BINDING = CONTRACT.bind(_SOURCE, _DOMAIN)
 
 
 def _layer_of(elem_type: str) -> str | None:
