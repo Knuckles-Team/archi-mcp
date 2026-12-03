@@ -47,6 +47,7 @@
       "archimate_model_summary",
       "archimate_move_to_folder",
       "archimate_neighbors",
+      "archimate_read_exchange_document",
       "archimate_new_model",
       "archimate_relationship_types",
       "archimate_relationships_of",

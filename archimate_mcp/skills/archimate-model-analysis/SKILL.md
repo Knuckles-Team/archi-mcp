@@ -49,6 +49,12 @@ Walk an element's neighbours and relationships to answer impact questions.
 4. `archimate_relationships_of` (element_id)
 5. `archimate_list_relationships` (type, source, target)
 
+## Read the exchange document
+
+Read the whole model as one Open Exchange document with a content revision.
+
+1. `archimate_read_exchange_document`
+
 ## Guardrails
 
 - Never print tokens, passwords or webhook secrets.

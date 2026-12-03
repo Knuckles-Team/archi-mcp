@@ -34,3 +34,21 @@ archac:relationshipSourceId a ac:PropertyBinding ;
     ac:contract archac:relationshipAccess ; ac:property archimate:sourceId ; ac:field "source" .
 archac:relationshipTargetId a ac:PropertyBinding ;
     ac:contract archac:relationshipAccess ; ac:property archimate:targetId ; ac:field "target" .
+
+# The model as one Open Exchange Format document with a content revision. The
+# engine keeps the architecture model in its graph and reads this document as a
+# federated secondary.
+
+archac:exchangeDocumentAccess a ac:AccessContract ;
+    ac:classIri archimate:ArchimateModel ;
+    ac:sourceId "archimate-mcp" ;
+    ac:entity "model_exchange_document" ;
+    ac:keyField "model_id" ;
+    ac:accessKind "mcp_tool" ;
+    ac:operation "archimate_read_exchange_document" ;
+    ac:pagination "none" .
+
+archac:exchangeRevision a ac:PropertyBinding ;
+    ac:contract archac:exchangeDocumentAccess ; ac:property archimate:revision ; ac:field "revision" .
+archac:exchangeDocument a ac:PropertyBinding ;
+    ac:contract archac:exchangeDocumentAccess ; ac:property archimate:exchangeDocument ; ac:field "document" .

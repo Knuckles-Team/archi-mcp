@@ -95,7 +95,7 @@
 :BusinessInterface a owl:Class ;
     rdfs:label "Business Interface" ;
     rdfs:subClassOf :BusinessLayerElement .
-:BusinessProcess rdfs:subClassOf :BusinessLayerElement .
+:BusinessProcess rdfs:subClassOf :BusinessLayerElement, core:BusinessProcess .
 :BusinessFunction a owl:Class ;
     rdfs:label "Business Function" ;
     rdfs:subClassOf :BusinessLayerElement .
@@ -110,7 +110,7 @@
     rdfs:subClassOf :BusinessLayerElement .
 
 # --- Application layer element types ---
-:ApplicationComponent rdfs:subClassOf :ApplicationLayerElement .
+:ApplicationComponent rdfs:subClassOf :ApplicationLayerElement, core:ApplicationComponent .
 :ApplicationCollaboration a owl:Class ;
     rdfs:label "Application Collaboration" ;
     rdfs:subClassOf :ApplicationLayerElement .
@@ -266,6 +266,15 @@
 :archimateLayer a owl:DatatypeProperty ;
     rdfs:label "archimate layer" ;
     rdfs:comment "The ArchiMate layer of an element (Business, Application, Technology, ...)." ;
+    rdfs:range xsd:string .
+
+# Columns of the exchange document read declared in access_contracts.ttl.
+:revision a owl:DatatypeProperty ;
+    rdfs:domain :ArchimateModel ;
+    rdfs:range xsd:string .
+
+:exchangeDocument a owl:DatatypeProperty ;
+    rdfs:domain :ArchimateModel ;
     rdfs:range xsd:string .
 
 # --- ArchiMate relationship types as object properties ---

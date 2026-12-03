@@ -32,6 +32,7 @@
       "archimate_neighbors",
       "archimate_relationships_of",
       "archimate_list_relationships",
+      "archimate_read_exchange_document",
       "archimate_ingest_model",
       "archimate_ingest_to_kg",
       "archimate_new_model",

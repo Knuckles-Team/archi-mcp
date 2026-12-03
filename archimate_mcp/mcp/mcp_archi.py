@@ -43,3 +43,26 @@ def register_archi_tools(mcp: FastMCP) -> None:
         result = await kg_ingest.ingest_from_api(client)
         summary = client.model_summary()
         return {"model": summary.get("counts"), "ingested": result}
+
+    @mcp.tool(
+        tags={"kg"},
+        annotations={
+            "title": "Read Exchange Document",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    )
+    async def archimate_read_exchange_document() -> dict[str, str]:
+        """Serve the current model as one Open Exchange Format document with a revision.
+
+        Returns ``model_id``, ``revision`` (SHA-256 of the document bytes as 64
+        lowercase hex characters) and ``document`` (the Open Exchange text). The
+        call only reads: two reads of an unchanged model return the same revision.
+        """
+        from archimate_mcp.exchange_document import render_exchange_document
+
+        model = get_client().model
+        document, revision = render_exchange_document(model)
+        return {"model_id": model.id, "revision": revision, "document": document}

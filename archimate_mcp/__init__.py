@@ -79,10 +79,12 @@ from scion_sdk.connector import Connector
 
 from archimate_mcp.api_client import Api
 from archimate_mcp.auth import get_client
+from archimate_mcp.writeback_sink import register_exchange_import_sink
 
 connector = Connector(
     api=Api,
     get_client=get_client,
     tools="archimate_mcp.mcp.mcp_archi",
+    extra_registrations=(register_exchange_import_sink,),
     instructions="ArchiMate MCP Server - a self-contained ArchiMate 3.x model engine. Author models (elements, relationships, folders, views), query/traverse them, and import/export the Open Group Model Exchange File Format so models open directly in Archi.",
 )

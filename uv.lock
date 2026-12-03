@@ -45,7 +45,7 @@ wheels = [
 
 [[package]]
 name = "archimate-mcp"
-version = "2.6.9"
+version = "2.6.10"
 source = { editable = "." }
 dependencies = [
     { name = "defusedxml" },
