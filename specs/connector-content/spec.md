@@ -1,5 +1,7 @@
 # CONN-ARCHIMATE-MCP-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.business.archimate-mcp — archimate-mcp
+
 Owner: archimate-mcp. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories
