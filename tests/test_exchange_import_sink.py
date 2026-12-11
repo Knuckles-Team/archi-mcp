@@ -136,8 +136,6 @@ def test_stale_base_revision_refuses_and_keeps_model(model):
 
 @pytest.mark.spec("CONN-ARCHIMATE-MCP-CONNECTOR-CONTENT-R004.3")
 def test_registered_sink_round_trips_revision(model, sink_runtime, monkeypatch):
-    from scion_sdk.connector_hooks import RegistrationContext  # noqa: F401
-
     import archimate_mcp
 
     assert register_exchange_import_sink in archimate_mcp.connector.extra_registrations
