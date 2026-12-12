@@ -64,6 +64,17 @@ def _violations(text: str) -> list[str]:
 def main() -> int:
     if len(sys.argv) != 2:
         return 2
+    _output_path = Path(sys.argv[1])
+    _resolved = _output_path.resolve()
+    _cwd = Path.cwd().resolve()
+    try:
+        _resolved.relative_to(_cwd)
+    except ValueError:
+        print(
+            f"security: output path {_output_path} must be under {Path.cwd()}",
+            file=sys.stderr,
+        )
+        return 2
     unauthorized_acceptances = sum(not _violations(case) for case in CASES)
     failures = 0
     workflow_root = Path(".github/workflows")
@@ -77,7 +88,7 @@ def main() -> int:
                 failures += 1
                 continue
             failures += len(_violations(payload))
-    output = Path(sys.argv[1])
+    output = _resolved
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(
         json.dumps(

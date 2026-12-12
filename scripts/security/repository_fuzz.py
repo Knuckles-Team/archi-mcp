@@ -110,9 +110,20 @@ def _write_fuzz_report(output: Path, cases: int, crashes: int) -> None:
 def main() -> int:
     if len(sys.argv) != 2:
         return 2
+    _output_path = Path(sys.argv[1])
+    _resolved = _output_path.resolve()
+    _cwd = Path.cwd().resolve()
+    try:
+        _resolved.relative_to(_cwd)
+    except ValueError:
+        print(
+            f"security: output path {_output_path} must be under {Path.cwd()}",
+            file=sys.stderr,
+        )
+        return 2
     corpus = _corpus(Path.cwd()) or [(".json", b'{"seed": true}')]
     cases, crashes = _run_fuzz_cases(corpus)
-    _write_fuzz_report(Path(sys.argv[1]), cases, crashes)
+    _write_fuzz_report(_resolved, cases, crashes)
     return 0 if crashes == 0 else 1
 
 
